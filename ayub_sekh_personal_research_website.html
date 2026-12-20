@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayub Sekh | Researcher in 2D Materials &amp; Photonics</title>
+<meta name="description" content="Personal research website of Ayub Sekh, PhD researcher at IIT Ropar, working on two-dimensional materials, device fabrication, photonics and neuromorphic electronics.">
+<meta name="theme-color" content="#0b1d3a">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f5f8fc; --ink:#14233b; --muted:#5d6b82; --line:#e1e8f1;
+  --accent:#0a6fd0; --accent2:#12a58f; --card:#ffffff; --shadow:0 12px 40px rgba(10,30,60,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1524; --bg2:#101c30; --ink:#e6edf7; --muted:#97a6bf; --line:#1f2f4a;
+    --accent:#5aa9ff; --accent2:#3fd0b8; --card:#121f35; --shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1524; --bg2:#101c30; --ink:#e6edf7; --muted:#97a6bf; --line:#1f2f4a;
+  --accent:#5aa9ff; --accent2:#3fd0b8; --card:#121f35; --shadow:0 12px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1000px,92%);margin:auto}
+section{padding:80px 0}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;margin-bottom:8px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lead{color:var(--muted);max-width:640px;margin-bottom:34px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.links{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--accent);text-decoration:none}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
+.menu{display:none}
+
+/* hero */
+.hero{padding:90px 0 70px;background:
+  radial-gradient(circle at 90% 10%,color-mix(in srgb,var(--accent2) 16%,transparent),transparent 40%),
+  radial-gradient(circle at 5% 40%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 40%)}
+.hero-grid{display:grid;grid-template-columns:1fr 200px;gap:50px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.035em}
+.grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:18px;color:var(--muted);margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:linear-gradient(100deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+.btn.primary:hover{color:#fff;opacity:.92}
+.avatar{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:64px;font-weight:800;box-shadow:var(--shadow);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.metric b{display:block;font-size:28px;letter-spacing:-.02em}
+.metric span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+
+/* about */
+.about p{margin-bottom:14px;color:var(--ink);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px}
+
+/* publications */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tools input,.tools select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;font-size:14px}
+.tools input{flex:1;min-width:220px}
+.pub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:56px 1fr;gap:16px}
+.year{font-weight:800;color:var(--accent);font-size:16px}
+.pub h3{font-size:16px;line-height:1.4;margin-bottom:4px}
+.pub .authors{font-size:13px;color:var(--muted)}
+.pub .authors b{color:var(--ink)}
+.pub .venue{font-size:13px;font-style:italic;color:var(--muted);margin-top:2px}
+.pub .meta{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:700}
+.empty{color:var(--muted);padding:20px 0}
+
+/* timeline */
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:26px}
+.item{position:relative;margin-bottom:30px}
+.item:before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2)}
+.item .when{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent2);text-transform:uppercase}
+.item h3{font-size:18px;margin:2px 0}
+.item .where{color:var(--muted);font-size:14px;margin-bottom:6px}
+.item p{font-size:14px;max-width:700px}
+
+/* contact */
+.contact-list{display:grid;gap:12px;max-width:520px}
+.contact-list a,.contact-list div{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font-weight:600}
+.contact-list span{color:var(--muted);font-weight:700;min-width:92px}
+
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .avatar{width:130px;height:130px;font-size:44px;order:-1}
+  .metrics{grid-template-columns:1fr 1fr}
+  .menu{display:inline-block}
+  .links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 5%}
+  .links.open{display:flex}
+  .links a{padding:12px 0}
+  .pub{grid-template-columns:1fr;gap:4px}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Ayub Sekh</a>
+    <nav class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+    </nav>
+    <button class="icon-btn menu" id="menu" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="background-color:var(--bg)">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">PhD Researcher · Experimental Materials &amp; Devices</div>
+        <h1>Hi, I’m <span class="grad">Ayub Sekh</span>.</h1>
+        <p class="role">PhD Researcher · QuEST Lab, Indian Institute of Technology Ropar · Punjab, India</p>
+        <div class="btns">
+          <a class="btn primary" href="#publications">View publications</a>
+          <a class="btn" href="https://scholar.google.com/citations?hl=en&user=Fof2Pq8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <!-- Replace the initials with <img src="photo.jpg" alt="Your Name"> -->
+      <div class="avatar" aria-label="Ayub Sekh initials">AS</div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><b>2D</b><span>Materials &amp; devices</span></div>
+      <div class="metric"><b>FET</b><span>Device research</span></div>
+      <div class="metric"><b>ML</b><span>Growth optimisation</span></div>
+      <div class="metric"><b>UV</b><span>Microfabrication</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h2>About me</h2>
+    <p class="lead">Experimental research at the intersection of two-dimensional materials, device engineering and photonics.</p>
+    <p>I am a PhD researcher in the Quantum Engineering for Science &amp; Technology (QuEST) Lab at the Indian Institute of Technology Ropar, India. I completed my M.Sc. in Physics with a specialisation in Laser and Photonics at IIT Guwahati, following a B.Sc. in Physics from Visva-Bharati University.</p>
+    <p>My research focuses on the fabrication and investigation of two-dimensional material devices, van der Waals heterostructures and emerging neuromorphic electronic systems. I am also interested in developing practical laboratory instrumentation and integrated fabrication platforms for advanced materials research.</p>
+    <div class="chips" id="interests"></div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section id="research">
+  <div class="wrap">
+    <div class="kicker">Research</div>
+    <h2>Research areas</h2>
+    <p class="lead">My interests span materials growth, deterministic assembly, electronic devices and photonic structures.</p>
+    <div class="grid" id="areas"></div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications">
+  <div class="wrap">
+    <div class="kicker">Publications</div>
+    <h2>Publications &amp; manuscripts</h2>
+    <p class="lead">For my publication record, visit my <a href="https://scholar.google.com/citations?hl=en&amp;user=Fof2Pq8AAAAJ" target="_blank" rel="noopener">Google Scholar profile</a>. Only formally published or publicly available work should be listed here.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search title, author, venue…" aria-label="Search publications">
+      <select id="yr" aria-label="Filter by year"><option value="">All years</option></select>
+      <select id="ty" aria-label="Filter by type"><option value="">All types</option></select>
+    </div>
+    <div id="pubs"></div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="kicker">Work</div>
+    <h2>Academic background &amp; research experience</h2>
+    <p class="lead">Education, research appointment and instrumentation initiative.</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <h2>Let's connect</h2>
+    <p class="lead">For collaborations, questions about my papers, or opportunities, email me.</p>
+    <div class="contact-list">
+      <a href="mailto:ayubsekh16@gmail.com"><span>Email</span>ayubsekh16@gmail.com</a>
+      <a href="https://scholar.google.com/citations?hl=en&user=Fof2Pq8AAAAJ" target="_blank" rel="noopener"><span>Scholar</span>Google Scholar profile</a>
+      <a href="https://github.com/ayubsekh38-lang" target="_blank" rel="noopener"><span>GitHub</span>github.com/ayubsekh38-lang</a>
+      <a href="https://labbuildinstruments.online" target="_blank" rel="noopener"><span>LabBuild</span>LabBuild Instruments</a>
+      <div><span>Affiliation</span>QuEST Lab, IIT Ropar, Punjab, India</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yearNow"></span> Ayub Sekh</span>
+    <span>Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE. No HTML knowledge needed below this line.
+   ===================================================================== */
+
+const MY_NAME = "Ayub Sekh";   // used to bold you in author lists
+
+const INTERESTS = [
+  "Two-dimensional materials", "van der Waals heterostructures", "Neuromorphic FETs",
+  "Photonic nanostructures", "Device fabrication", "Machine-learning-assisted materials growth"
+];
+
+const AREAS = [
+  { title: "2D materials & van der Waals devices", text: "Deterministic transfer, assembly and fabrication of 2D-material heterostructures, with an emphasis on reliable device integration and electrical characterisation." },
+  { title: "Neuromorphic and synaptic FETs", text: "Exploring charge dynamics, interfaces and device architectures in two-dimensional field-effect transistors for low-power and neuromorphic electronic functionality." },
+  { title: "Materials growth & data-driven optimisation", text: "Investigating APCVD growth of transition-metal dichalcogenides such as WS₂ and physics-informed machine-learning approaches for understanding and optimising growth conditions." },
+  { title: "Photonics & nanostructures", text: "Building on prior work in laser spectroscopy and plasmonic nanostructures, including nanostructure-on-mirror cavities for surface-enhanced optical sensing." },
+  { title: "Laboratory instrumentation", text: "Developing integrated research tools, including a transfer–photolithography platform for deterministic assembly and fabrication of van der Waals electronic devices." }
+];
+
+/* type: Journal | Conference | Preprint | Patent | Thesis  (anything you like)
+   link: URL to the paper (DOI, publisher, arXiv). Leave "" to hide.
+   pdf : URL/path to PDF (e.g. "papers/paper1.pdf"). Leave "" to hide.      */
+const PUBLICATIONS = [
+  // Add formally published papers, accepted papers, or public preprints here.
+  // Sample entries have been removed to avoid displaying placeholder publications.
+];
+
+const WORK = [
+  { when: "July 2025 – Present", title: "PhD Researcher · QuEST Lab", where: "Indian Institute of Technology Ropar, Punjab, India",
+    text: "Research on two-dimensional materials and electronic devices, including deterministic transfer and fabrication of van der Waals heterostructures, WS₂/MoS₂ devices, and emerging neuromorphic FET concepts." },
+  { when: "M.Sc. Physics", title: "Laser & Photonics specialisation", where: "Indian Institute of Technology Guwahati, Assam, India",
+    text: "Graduate training in physics, laser spectroscopy, solid-state physics and electronics. M.Sc. research included Au/GaSe nanostructure-on-mirror cavities for surface-enhanced optical sensing." },
+  { when: "B.Sc. Physics", title: "Undergraduate education", where: "Visva-Bharati University, West Bengal, India",
+    text: "Undergraduate education in physics." },
+  { when: "Independent initiative", title: "LabBuild Instruments", where: "Laboratory instrumentation project",
+    text: "Developing and documenting concepts for research instrumentation and laboratory tools. Website: labbuildinstruments.online." }
+];
+
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+function el(tag, props = {}, kids = []) {
+  const n = document.createElement(tag);
+  Object.assign(n, props);
+  kids.forEach(k => n.append(k));
+  return n;
+}
+
+/* interests + areas */
+INTERESTS.forEach(t => $("interests").append(el("span", { className: "chip", textContent: t })));
+AREAS.forEach(a => $("areas").append(el("div", { className: "card" }, [
+  el("h3", { textContent: a.title }), el("p", { textContent: a.text })
+])));
+
+/* work timeline */
+WORK.forEach(w => $("timeline").append(el("div", { className: "item" }, [
+  el("div", { className: "when", textContent: w.when }),
+  el("h3", { textContent: w.title }),
+  el("div", { className: "where", textContent: w.where }),
+  el("p", { textContent: w.text })
+])));
+
+/* publications */
+$("mPubs").textContent = PUBLICATIONS.length;
+const years = [...new Set(PUBLICATIONS.map(p => p.year))].sort((a, b) => b - a);
+const types = [...new Set(PUBLICATIONS.map(p => p.type).filter(Boolean))];
+years.forEach(y => $("yr").append(el("option", { value: y, textContent: y })));
+types.forEach(t => $("ty").append(el("option", { value: t, textContent: t })));
+
+function authorNode(list) {
+  const box = el("div", { className: "authors" });
+  list.forEach((name, i) => {
+    box.append(name === MY_NAME ? el("b", { textContent: name }) : document.createTextNode(name));
+    if (i < list.length - 1) box.append(document.createTextNode(", "));
+  });
+  return box;
+}
+
+function renderPubs() {
+  const term = $("q").value.trim().toLowerCase();
+  const y = $("yr").value, t = $("ty").value;
+  const list = PUBLICATIONS
+    .filter(p => (!y || String(p.year) === y) && (!t || p.type === t))
+    .filter(p => !term || (p.title + " " + p.authors.join(" ") + " " + p.venue).toLowerCase().includes(term))
+    .sort((a, b) => b.year - a.year);
+
+  const box = $("pubs");
+  box.replaceChildren();
+  if (!list.length) { box.append(el("div", { className: "empty", textContent: "No publications match." })); return; }
+
+  list.forEach(p => {
+    const meta = el("div", { className: "meta" }, [el("span", { textContent: p.type || "" })]);
+    if (p.link) meta.append(el("a", { href: p.link, target: "_blank", rel: "noopener", textContent: "Paper ↗" }));
+    if (p.pdf)  meta.append(el("a", { href: p.pdf,  target: "_blank", rel: "noopener", textContent: "PDF ↗" }));
+    box.append(el("article", { className: "pub" }, [
+      el("div", { className: "year", textContent: p.year }),
+      el("div", {}, [
+        el("h3", { textContent: p.title }),
+        authorNode(p.authors),
+        el("div", { className: "venue", textContent: p.venue }),
+        meta
+      ])
+    ]));
+  });
+}
+["q", "yr", "ty"].forEach(id => $(id).addEventListener("input", renderPubs));
+renderPubs();
+
+/* theme + menu + year */
+const root = document.documentElement;
+try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch (e) {}
+$("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+$("menu").addEventListener("click", () => $("links").classList.toggle("open"));
+$("links").addEventListener("click", e => { if (e.target.tagName === "A") $("links").classList.remove("open"); });
+$("yearNow").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
